@@ -99,15 +99,21 @@ The plugin adds up `input`, cached and `output` tokens from every model response
 ## develop
 
 ```
-node scripts/build-data.mjs     # share/ -> site/data/*.json, palettes for the plugin and status lines
+node scripts/build-data.mjs     # share/ -> src/data/*.json, palettes for the plugin and status lines
 bash tests/run.sh               # CLI tests in Debian and Arch containers (docker)
-node tests/site-commands.mjs    # every command the site copies is real
+npx tsx tests/site-commands.ts  # every command the site builds is real
 bash packaging/deb/build.sh     # dist/ricekit_<v>_all.deb
-python3 -m http.server 8765 -d site   # the website at http://localhost:8765
+npm install && npm run dev     # the website at http://localhost:3000
 bash scripts/release.sh 0.2.0   # bump everywhere, tag, push: CI attaches the .deb
 ```
 
-**Hosting.** The website is the static `site/` folder on Vercel (`vercel.json` at the root serves it). Every push to `main` redeploys https://ricekit.vercel.app. The one-line installer installs the latest GitHub release, so a push to `main` reaches the website right away but reaches installs only when you tag a release. `RICEKIT_REF=main` installs the latest `main` instead.
+**The website** is a Next.js app (`src/`) on Vercel. Every push to `main` deploys https://ricekit.vercel.app; other branches get preview URLs.
+- pages: the setup builder, makeovers, themes (a page each), looks, prompts, Claude Code, community, docs, submit.
+- `/install` serves `install.sh`; `/s/<code>` is a short share link and `/s/<code>/install` its one-line installer; `/c/<slug>.conf` serves approved community themes to the CLI.
+- data: Neon Postgres through `DATABASE_URL` (share links, daily copy/install counts, community submissions). `scripts/migrate.mjs` creates the tables on every build. Without a database the site still works: long share links, no counts, submissions closed.
+- sign-in: GitHub through Auth.js, only for submitting. Needs `AUTH_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`. `ADMIN_LOGINS` (default `Mrdoodler`) can approve submissions at `/admin`.
+
+The one-line installer installs the latest GitHub release, so a push to `main` reaches the website right away but reaches installs only when you tag a release. `RICEKIT_REF=main` installs the latest `main` instead.
 
 The data in `share/` is the single source of truth: the CLI reads it, the build script turns it into the website's JSON.
 

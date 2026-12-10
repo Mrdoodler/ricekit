@@ -8,5 +8,7 @@ jobs:
       - run: bash tests/run.sh
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/build-data.mjs && git diff --exit-code site/data share/claude/palettes.sh share/claude/plugins/ricekit/hooks/palettes.ts
-      - run: node tests/site-commands.mjs
+      - run: npm ci
+      - run: node scripts/build-data.mjs && git diff --exit-code src/data share/claude/palettes.sh share/claude/plugins/ricekit/hooks/palettes.ts
+      - run: npx tsx tests/site-commands.ts
+      - run: npx tsc --noEmit && npx next build

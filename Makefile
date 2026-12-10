@@ -3,7 +3,7 @@ PREFIX ?= /usr/local
 DESTDIR ?=
 VERSION := $(shell cat VERSION)
 
-.PHONY: install data test deb site
+.PHONY: install data test deb web
 install:
 	install -d $(DESTDIR)$(PREFIX)/bin $(DESTDIR)$(PREFIX)/share/ricekit
 	cp -r share/. $(DESTDIR)$(PREFIX)/share/ricekit/
@@ -13,11 +13,13 @@ install:
 
 data:
 	node scripts/build-data.mjs
-	cp install.sh site/install
+
+web:
+	npm run dev
 
 test:
 	bash tests/run.sh
-	node tests/site-commands.mjs
+	npx tsx tests/site-commands.ts
 
 deb:
 	bash packaging/deb/build.sh

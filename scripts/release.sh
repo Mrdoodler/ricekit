@@ -13,8 +13,7 @@ sed -i "s/^RK_VERSION=.*/RK_VERSION=$V/" bin/ricekit
 sed -i "s/^pkgver=.*/pkgver=$V/; s/^pkgrel=.*/pkgrel=1/" packaging/arch/PKGBUILD
 sed -i "s/\"version\": \"[^\"]*\"/\"version\": \"$V\"/" share/claude/plugins/ricekit/.claude-plugin/plugin.json
 node scripts/build-data.mjs >/dev/null
-cp install.sh site/install
-node tests/site-commands.mjs
+npx tsx tests/site-commands.ts
 git add -A && git commit -qm "release $V" && git tag "v$V"
 git push -q && git push -q origin "v$V"
 echo "v$V pushed. watch it: gh run list"

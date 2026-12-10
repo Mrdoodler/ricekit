@@ -7,3 +7,8 @@ share/claude/plugins/ricekit/.claude-plugin/types/
 .DS_Store
 __pycache__/
 *.pyc
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local

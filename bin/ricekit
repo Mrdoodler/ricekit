@@ -136,13 +136,28 @@ install_font() { # install_font <family> <nerd-fonts package>
   rm -rf -- "$tmp"
 }
 
+community_theme() { # community_theme <slug>: download an approved community theme, print its path
+  local slug=$1 f
+  [[ $slug =~ ^[a-z0-9-]{2,40}$ ]] || die "that isn't a community theme name"
+  have curl || die "community themes need curl"
+  f=$(mktemp)
+  curl -fsSL "${RICEKIT_SITE:-https://ricekit.vercel.app}/c/$slug.conf" -o "$f" || die "no approved community theme '$slug'"
+  # a theme may only set colors: drop any line that isn't a comment or "<color key> #hex"
+  grep -E '^(#.*|[a-z_0-9]+ #[0-9a-fA-F]{6})$' "$f" > "$f.ok"; mv "$f.ok" "$f"
+  grep -q '^background #' "$f" || { rm -f -- "$f"; die "the community theme '$slug' looks broken"; }
+  echo "$f"
+}
+
 cmd_theme() {
-  need_id theme kitty/themes .conf "${1:-}"
-  local id=$1 f=$SHARE/kitty/themes/$1.conf
+  local id=${1:-} f
+  if [[ $id == community/* ]]; then f=$(community_theme "${id#community/}")
+  else need_id theme kitty/themes .conf "$id"; f=$SHARE/kitty/themes/$id.conf; fi
   backup_begin "theme $id"
   { echo "# ricekit theme: $(meta "$f" name). credit: $(meta "$f" credit), license $(meta "$f" license)"; grep -v '^#' "$f"; } | write "$RDIR/theme.conf"
   kitty_main; state_set theme "$id"; reload_kitty
   ok "theme: $(meta "$f" name)"
+  [[ $id == community/* ]] && rm -f -- "$f"
+  true
 }
 
 cmd_tabbar() {

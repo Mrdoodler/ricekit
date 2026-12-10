@@ -5,7 +5,7 @@ ricekit restyles two things on Linux (Debian/Ubuntu and Arch):
 1. the **kitty** terminal: color themes, "looks" (font, spacing, transparency, cursor, tab bar), shell prompts (Starship), custom status-bar tab bars, and full "makeovers" that combine them plus modern CLI tools;
 2. **Claude Code**: layout mods (hooks-module plugins), status lines and output styles.
 
-Everything ships from one public repo, `Mrdoodler/ricekit`: a bash CLI (`bin/ricekit`), data files under `share/`, a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`), a static website in `site/` deployed to Vercel, a `.deb`, and an Arch `PKGBUILD`.
+Everything ships from one public repo, `Mrdoodler/ricekit`: a bash CLI (`bin/ricekit`), data files under `share/`, a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`), a Next.js website in `src/` deployed to Vercel, a `.deb`, and an Arch `PKGBUILD`.
 
 Not affiliated with Anthropic or the kitty project: say so in README and site footer. Never use their logos.
 
@@ -84,7 +84,7 @@ welcome=1                (fastfetch on new kitty windows)
 
 The repo root `.claude-plugin/marketplace.json` lists the plugin for `/plugin install`; `share/.claude-plugin/marketplace.json` lists it again relative to `share/`, so the CLI can add an installed copy of `share/` as a local marketplace.
 
-## Website data (`site/data/*.json`, generated — never hand-edit)
+## Website data (`src/data/*.json`, generated — never hand-edit)
 
 `node scripts/build-data.mjs` writes:
 
