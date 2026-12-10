@@ -16,7 +16,7 @@ optdepends=('kitty: the terminal it restyles'
             'fastfetch: welcome card'
             'claude-code: the ricekit claude commands')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Mrdoodler/ricekit/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('773fabc5f643e3774348e591cfcd69c83b0bf84805f00afad9eeaf6b6a44ccf1')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
