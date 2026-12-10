@@ -1,6 +1,6 @@
 {
   "name": "ricekit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Restyle Claude Code: layouts, palettes, spinner words, a telemetry band and a live token meter",
   "author": { "name": "Mrdoodler" },
   "homepage": "https://github.com/Mrdoodler/ricekit",

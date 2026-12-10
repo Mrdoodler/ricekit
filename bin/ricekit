@@ -3,7 +3,7 @@
 # MIT licensed. Not affiliated with Anthropic or the kitty project.
 set -euo pipefail
 
-RK_VERSION=0.1.0
+RK_VERSION=0.1.1
 RK_REPO=Mrdoodler/ricekit
 
 # ---- where things live ------------------------------------------------------------------------------
@@ -292,6 +292,7 @@ claude_plugin() { # claude_plugin key=value...
   need_claude; need_jq
   local kv args=() json='{}'
   for kv in "$@"; do args+=(--config "$kv"); json=$(jq -c --arg k "${kv%%=*}" --arg v "${kv#*=}" '. + {($k): $v}' <<< "$json"); done
+  backup_begin "claude $*"; backup "$CLAUDE_DIR/settings.json"
   if claude plugin list 2>/dev/null | grep -q 'ricekit@'; then
     printf '%s' "$json" | claude plugin configure ricekit@ricekit --values-stdin >/dev/null || die "couldn't change the plugin's options"
     claude plugin enable ricekit@ricekit >/dev/null 2>&1 || true

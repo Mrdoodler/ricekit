@@ -93,6 +93,7 @@ export const register: Register = (on, options) => {
   // Every model response in the main conversation adds its tokens, so the meter moves during a turn
   on('turn.step', async function* ($, e, next) {
     const r = yield* next(e)
+    try {
     if (e.agentId === undefined && r.usage) {
       const u = r.usage
       const cache = (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0)
@@ -105,6 +106,7 @@ export const register: Register = (on, options) => {
         }
       })
     }
+    } catch { /* the meter never gets in the way of a response */ }
     return r
   })
 

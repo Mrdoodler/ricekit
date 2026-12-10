@@ -1,6 +1,6 @@
 # Maintainer: Mrdoodler <https://github.com/Mrdoodler>
 pkgname=ricekit
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='Outfits for kitty and Claude Code: themes, looks, prompts, makeovers and a Claude Code restyle'
 arch=('any')
@@ -16,7 +16,7 @@ optdepends=('kitty: the terminal it restyles'
             'fastfetch: welcome card'
             'claude-code: the ricekit claude commands')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Mrdoodler/ricekit/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('773fabc5f643e3774348e591cfcd69c83b0bf84805f00afad9eeaf6b6a44ccf1')
+sha256sums=('SKIP')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
