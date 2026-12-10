@@ -161,3 +161,20 @@ details code { color: var(--fg); }
   background: var(--fg); color: var(--bg); padding: 6px 14px; font-size: 13px; font-weight: 700; transition: opacity .2s, transform .2s; z-index: 10;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---- setup builder ---- */
+.builder { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .builder { grid-template-columns: minmax(0, 1fr); } }
+.sel { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; color: var(--mut); font-size: 13px; }
+.sel select { background: var(--surf); color: var(--fg); border: 1px solid var(--mut); font: inherit; font-size: 13px; padding: 4px 6px; min-height: 32px; max-width: 220px; flex: 1; }
+.chk { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; cursor: pointer; }
+.chk input { accent-color: var(--acc); width: 16px; height: 16px; }
+.b-prev .win { height: 230px; border: 1px solid var(--mut); }
+.b-cmd { margin-top: 14px; border: 1px solid var(--acc); background: var(--surf); }
+.b-cmd-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 14px; border-bottom: 1px dashed var(--mut); font-size: 13px; }
+.b-cmd pre { margin: 0; padding: 12px 14px; white-space: pre-wrap; word-break: break-all; font-size: 13px; line-height: 1.7; }
+.big-cp { font-weight: 700; padding: 6px 14px; }
+.b-share { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cp-share { background: transparent; border: 1px solid var(--mut); padding: 4px 12px; min-height: 32px; font-size: 13px; }
+.cp-share:hover { border-color: var(--acc); color: var(--acc); }
+.shared { border-left: 3px solid var(--acc); padding: 6px 12px; background: var(--surf); margin: 0 0 20px; }

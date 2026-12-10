@@ -66,8 +66,9 @@ function toast (msg) {
 document.addEventListener('click', async e => {
   const b = e.target.closest('.cp'); if (!b) return
   const text = b.closest('[data-copy]').dataset.copy
+  const label = b.dataset.label || (b.dataset.label = b.textContent)
   try { await navigator.clipboard.writeText(text); b.textContent = 'copied'; b.classList.add('done') } catch { b.textContent = 'select it' }
-  setTimeout(() => { b.textContent = 'copy'; b.classList.remove('done') }, 1400)
+  setTimeout(() => { b.textContent = label; b.classList.remove('done') }, 1400)
 })
 const cmd = (text, ps = '$') => `<div class="cmd" data-copy="${esc(text)}"><span class="ps">${esc(ps)}</span><code>${esc(text)}</code><button type="button" class="cp">copy</button></div>`
 
@@ -446,11 +447,118 @@ document.querySelectorAll('.sec').forEach(s => secObs.observe(s))
 const clock = () => { const d = new Date(); $('#clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') }
 clock(); setInterval(clock, 15000)
 
+
+// ---- setup builder: one command for a whole setup, and a link to share it -----------------------------------
+const SITE = 'https://ricekit.vercel.app'
+const B = { os: 'any', mode: 'makeover', makeover: 'hacker-hud', theme: 'tokyo-night', look: 'cockpit', prompt: 'powerline', tools: true,
+  claude: true, layout: 'hud', palette: 'terminal', status: 'hud', meter: 'band', style: '' }
+const OS = [['any', 'any linux'], ['debian', 'debian / ubuntu'], ['arch', 'arch']]
+function bSteps () {
+  const st = B.mode === 'makeover' ? [['makeover', B.makeover]]
+    : [['theme', B.theme], ['look', B.look], ['prompt', B.prompt], ...(B.tools ? [['tools']] : [])]
+  if (B.claude) {
+    const pal = B.palette === 'terminal' ? [] : ['--palette', B.palette]
+    st.push(['claude', 'layout', B.layout, ...pal])
+    if (B.meter !== 'band') st.push(['claude', 'meter', B.meter])
+    st.push(['claude', 'statusline', B.status, ...pal])
+    if (B.style) st.push(['claude', 'style', B.style])
+  }
+  return st
+}
+function bCommand () {
+  const st = bSteps()
+  if (B.os === 'any') return `curl -fsSL ${SITE}/install | bash -s -- ${st.map(x => x.join(' ')).join(' + ')}`
+  const run = st.map(x => 'ricekit ' + x.join(' ')).join(' && ')
+  if (B.os === 'debian') return `curl -fsSLO https://github.com/Mrdoodler/ricekit/releases/latest/download/ricekit_all.deb && sudo apt install -y ./ricekit_all.deb && ${run}`
+  return `d=$(mktemp -d) && git clone -q --depth 1 https://github.com/Mrdoodler/ricekit "$d" && (cd "$d/packaging/arch" && makepkg -si --noconfirm) && ${run}`
+}
+const bTheme = () => byId(D.themes, B.mode === 'makeover' ? byId(D.makeovers, B.makeover).theme : B.theme)
+function bShareUrl () {
+  const q = new URLSearchParams({ os: B.os })
+  if (B.mode === 'makeover') q.set('m', B.makeover)
+  else { q.set('t', B.theme); q.set('l', B.look); q.set('p', B.prompt); if (B.tools) q.set('tools', '1') }
+  if (B.claude) { q.set('cl', B.layout); q.set('cp', B.palette); q.set('cs', B.status); q.set('cm', B.meter); if (B.style) q.set('st', B.style) } else q.set('c', '0')
+  return `${SITE}/?${q}#setup`
+}
+function bRender (wearIt = true) {
+  const t = bTheme(), m = byId(D.makeovers, B.makeover)
+  const look = byId(D.looks, B.mode === 'makeover' ? m.look : B.look), pr = B.mode === 'makeover' ? m.prompt : B.prompt
+  $('#b-makeover-wrap').hidden = B.mode !== 'makeover'
+  $('#b-custom').hidden = B.mode === 'makeover'
+  $('#b-claude-opts').hidden = !B.claude
+  for (const [k, v] of Object.entries({ makeover: B.makeover, theme: B.theme, look: B.look, prompt: B.prompt, layout: B.layout, palette: B.palette, status: B.status, meter: B.meter, style: B.style })) $('#b-' + k).value = v
+  $('#b-tools').checked = B.tools; $('#b-claude').checked = B.claude
+  document.querySelectorAll('#b-os button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === B.os))
+  document.querySelectorAll('#b-mode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === B.mode))
+  $('#b-prev').innerHTML = win(t, look, pr)
+  const c = bCommand()
+  $('#b-cmd').textContent = c
+  $('.b-cmd').dataset.copy = c
+  $('#b-note').textContent = B.os === 'any' ? 'installs to ~/.local, no sudo for ricekit itself' : B.os === 'debian' ? 'asks for your sudo password once, for the package' : 'needs base-devel and git; asks for sudo to install the package'
+  if (wearIt && wearing !== t) wear(t, true)
+}
+function bInit () {
+  const opt = (list, f) => list.map(x => `<option value="${esc(x.id)}">${esc(f(x))}</option>`).join('')
+  $('#b-makeover').innerHTML = opt(D.makeovers, x => x.name)
+  $('#b-theme').innerHTML = opt(D.themes, x => x.name)
+  $('#b-look').innerHTML = opt(D.looks, x => x.name)
+  $('#b-prompt').innerHTML = opt(D.prompts, x => x.name)
+  $('#b-layout').innerHTML = opt(D.claude.layouts, x => x.id)
+  $('#b-palette').innerHTML = opt(Object.entries(D.claude.palettes).map(([id, p]) => ({ id, name: p.name })), x => x.name)
+  $('#b-status').innerHTML = opt(D.claude.statuslines, x => x.name)
+  $('#b-style').insertAdjacentHTML('beforeend', opt(D.claude.outputStyles, x => x.name))
+  $('#b-os').innerHTML = OS.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')
+  $('#b-mode').innerHTML = [['makeover', 'a makeover'], ['custom', 'mix my own']].map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')
+  // guess the visitor's system from the browser, only as a starting point
+  const ua = navigator.userAgent.toLowerCase()
+  if (/ubuntu|debian/.test(ua)) B.os = 'debian'
+  // a shared link wins
+  const q = new URLSearchParams(location.search), ok = (list, id) => list.some(x => x.id === id)
+  let shared = false
+  if (['any', 'debian', 'arch'].includes(q.get('os'))) { B.os = q.get('os'); shared = true }
+  if (ok(D.makeovers, q.get('m'))) { B.mode = 'makeover'; B.makeover = q.get('m'); shared = true }
+  if (ok(D.themes, q.get('t')) && ok(D.looks, q.get('l')) && ok(D.prompts, q.get('p'))) { B.mode = 'custom'; B.theme = q.get('t'); B.look = q.get('l'); B.prompt = q.get('p'); B.tools = q.get('tools') === '1'; shared = true }
+  if (q.get('c') === '0') B.claude = false
+  if (ok(D.claude.layouts, q.get('cl'))) B.layout = q.get('cl')
+  if (q.get('cp') in D.claude.palettes) B.palette = q.get('cp')
+  if (ok(D.claude.statuslines, q.get('cs'))) B.status = q.get('cs')
+  if (['band', 'toast', 'off'].includes(q.get('cm'))) B.meter = q.get('cm')
+  if (ok(D.claude.outputStyles, q.get('st'))) B.style = q.get('st')
+  if (shared) {
+    const what = B.mode === 'makeover' ? byId(D.makeovers, B.makeover).name : `${byId(D.themes, B.theme).name} + ${byId(D.looks, B.look).name}`
+    $('#shared').hidden = false
+    $('#shared').textContent = `someone shared their setup with you: ${what}${B.claude ? ', with Claude Code restyled' : ''}. copy the command below and paste it into your terminal.`
+  }
+  document.querySelector('#setup').addEventListener('change', e => {
+    const id = e.target.id.replace('b-', '')
+    if (id === 'tools' || id === 'claude') B[id] = e.target.checked
+    else if (id in B) B[id] = e.target.value
+    bRender()
+  })
+  document.querySelector('#setup').addEventListener('click', e => {
+    const b = e.target.closest('#b-os button, #b-mode button'); if (!b) return
+    B[b.closest('#b-os') ? 'os' : 'mode'] = b.dataset.v; bRender()
+  })
+  $('#b-share').addEventListener('click', async e => {
+    const url = bShareUrl()
+    try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: 'my ricekit setup', url }); else { await navigator.clipboard.writeText(url); e.target.textContent = 'link copied' } } catch { e.target.textContent = 'copy failed' }
+    setTimeout(() => { e.target.textContent = 'copy share link' }, 1600)
+  })
+  // the makeover cards' copy row stays, and clicking a makeover window also picks it here
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.mkcard .try'); if (!card) return
+    B.mode = 'makeover'; B.makeover = card.closest('.mkcard').dataset.id; bRender(false)
+  })
+  bRender()
+  return shared
+}
+
 // ---- boot -------------------------------------------------------------------------------------------------
 Promise.all(['themes', 'looks', 'prompts', 'makeovers', 'claude', 'meta', 'tabbars'].map(n => fetch(`data/${n}.json`).then(r => r.json()).then(d => { D[n] = d })))
   .then(() => {
     drawCounts(); drawThemes(); drawMakeovers(); ccOpts(); ccCommands()
     wear(byId(D.themes, store.get('theme')) || byId(D.themes, 'hacker-hud'), true)
+    if (bInit()) requestAnimationFrame(() => $('#setup').scrollIntoView())
   })
   .catch(err => { document.body.insertAdjacentHTML('afterbegin', `<p style="padding:20px">couldn't load the data: ${esc(err.message)}</p>`) })
 })()

@@ -7,6 +7,13 @@
 <meta name="description" content="59 themes, 16 makeovers, 14 looks, 8 prompts and a Claude Code restyle with a live token meter. One command on Debian, Ubuntu or Arch. Undo included.">
 <meta property="og:title" content="ricekit — outfits for kitty and Claude Code">
 <meta property="og:description" content="Try on a terminal before you wear it. Debian, Ubuntu, Arch. ricekit undo keeps the receipt.">
+<meta property="og:url" content="https://ricekit.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ricekit.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ricekit.vercel.app/og.png">
 <meta name="theme-color" content="#000b1e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,12 +26,13 @@
 
 <header class="bar" id="top">
   <nav class="tabs" aria-label="sections">
-    <a href="#makeovers" class="tab">1: makeovers</a>
-    <a href="#themes" class="tab">2: themes</a>
-    <a href="#looks" class="tab">3: looks</a>
-    <a href="#prompts" class="tab">4: prompts</a>
-    <a href="#claude" class="tab">5: claude</a>
-    <a href="#install" class="tab">6: install</a>
+    <a href="#setup" class="tab">1: setup</a>
+    <a href="#makeovers" class="tab">2: makeovers</a>
+    <a href="#themes" class="tab">3: themes</a>
+    <a href="#looks" class="tab">4: looks</a>
+    <a href="#prompts" class="tab">5: prompts</a>
+    <a href="#claude" class="tab">6: claude</a>
+    <a href="#install" class="tab">7: install</a>
   </nav>
   <div class="bar-right" aria-hidden="true">
     <span id="wearing"></span><span class="clock" id="clock"></span>
@@ -44,11 +52,49 @@
   <div class="cmd big" data-copy="curl -fsSL https://ricekit.vercel.app/install | bash">
     <span class="ps">$</span><code>curl -fsSL https://ricekit.vercel.app/install | bash</code><button type="button" class="cp">copy</button>
   </div>
-  <p class="dim small">debian · ubuntu · arch. no root for the base install. <a href="#install">other ways ↓</a></p>
+  <p class="dim small">debian · ubuntu · arch. no root for the base install. <a href="#setup">or build your whole setup as one command ↓</a></p>
 
   <div class="counts" id="counts" aria-label="what is in the box"></div>
 
   <p class="hint">this page is wearing <b id="wearing2">hacker-hud</b>. click any theme to put it on the whole page. <button type="button" class="linkish" id="shuffle">shuffle</button> · <button type="button" class="linkish" id="reset">take it off</button></p>
+</section>
+
+<section id="setup" class="sec">
+  <h2><span class="ps">~/ricekit ❯</span> build your setup <span class="dim">one paste, done</span></h2>
+  <p class="lede">pick your system and an outfit. you get one command that installs ricekit and puts everything on. the share link opens this page with the same setup chosen, so a friend can copy it too.</p>
+  <p class="shared" id="shared" hidden></p>
+  <div class="builder">
+    <div class="b-opts">
+      <fieldset><legend>1 · your system</legend><div class="opts" id="b-os"></div></fieldset>
+      <fieldset><legend>2 · outfit</legend><div class="opts" id="b-mode"></div>
+        <label class="sel" id="b-makeover-wrap">makeover <select id="b-makeover"></select></label>
+        <div id="b-custom" hidden>
+          <label class="sel">theme <select id="b-theme"></select></label>
+          <label class="sel">look <select id="b-look"></select></label>
+          <label class="sel">prompt <select id="b-prompt"></select></label>
+          <label class="chk"><input type="checkbox" id="b-tools"> cli tools (eza bat fzf zoxide fastfetch)</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>3 · Claude Code <span class="dim">(skip if you don't use it)</span></legend>
+        <label class="chk"><input type="checkbox" id="b-claude" checked> restyle Claude Code too</label>
+        <div id="b-claude-opts">
+          <label class="sel">layout <select id="b-layout"></select></label>
+          <label class="sel">palette <select id="b-palette"></select></label>
+          <label class="sel">status line <select id="b-status"></select></label>
+          <label class="sel">token meter <select id="b-meter"><option value="band">above the prompt</option><option value="toast">after each turn</option><option value="off">off</option></select></label>
+          <label class="sel">reply style <select id="b-style"><option value="">Claude's default</option></select></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="b-out">
+      <div class="b-prev" id="b-prev"></div>
+      <div class="b-cmd" data-copy="">
+        <div class="b-cmd-head"><span class="dim">paste this into a terminal</span><button type="button" class="cp big-cp">copy command</button></div>
+        <pre id="b-cmd"></pre>
+      </div>
+      <div class="b-share"><button type="button" class="cp-share" id="b-share">copy share link</button> <span class="dim small" id="b-note"></span></div>
+    </div>
+  </div>
 </section>
 
 <section id="makeovers" class="sec">

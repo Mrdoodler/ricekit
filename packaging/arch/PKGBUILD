@@ -15,10 +15,11 @@ optdepends=('kitty: the terminal it restyles'
             'zoxide: smarter cd'
             'fastfetch: welcome card'
             'claude-code: the ricekit claude commands')
-source=("$pkgname-$pkgver.tar.gz::https://github.com/Mrdoodler/ricekit/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('7cecadb90c5613f8a85de246fd335e157472dc2315bf2fdb44dcdaada0652a8b')
+makedepends=('git')
+source=("$pkgname::git+https://github.com/Mrdoodler/ricekit.git#tag=v$pkgver")
+sha256sums=('SKIP')
 
 package() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "$srcdir/$pkgname"
   make install PREFIX=/usr DESTDIR="$pkgdir"
 }

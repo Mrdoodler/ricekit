@@ -7,6 +7,12 @@ curl -fsSL https://ricekit.vercel.app/install | bash
 ricekit makeover hacker-hud
 ```
 
+Or build a whole setup on the website and copy one command that installs and applies it, like:
+
+```
+curl -fsSL https://ricekit.vercel.app/install | bash -s -- makeover zen + claude layout chat --palette tokyo
+```
+
 ## what's in the box
 
 | | |
@@ -97,7 +103,11 @@ node scripts/build-data.mjs     # share/ -> site/data/*.json, palettes for the p
 bash tests/run.sh               # CLI tests in Debian and Arch containers (docker)
 node tests/site-commands.mjs    # every command the site copies is real
 bash packaging/deb/build.sh     # dist/ricekit_<v>_all.deb
+python3 -m http.server 8765 -d site   # the website at http://localhost:8765
+bash scripts/release.sh 0.2.0   # bump everywhere, tag, push: CI attaches the .deb
 ```
+
+**Hosting.** The website is the static `site/` folder on Vercel (`vercel.json` at the root serves it). Every push to `main` redeploys https://ricekit.vercel.app. The one-line installer installs the latest GitHub release, so a push to `main` reaches the website right away but reaches installs only when you tag a release. `RICEKIT_REF=main` installs the latest `main` instead.
 
 The data in `share/` is the single source of truth: the CLI reads it, the build script turns it into the website's JSON.
 
