@@ -237,3 +237,34 @@ details code { color: var(--fg); }
 .counts a { color: var(--mut); text-decoration: none; } .counts a:hover b { color: var(--acc); }
 .try { all: unset; cursor: pointer; display: block; width: 100%; text-align: left; } .try:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
 .nav-r { margin-left: auto; }
+
+/* ---- music: a play button in the status strip, a small deck window bottom right ---- */
+.strip-l { display: inline-flex; align-items: center; gap: 14px; min-width: 0; }
+.np { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: var(--acc); font-size: 12px; white-space: nowrap; }
+.np:hover .np-t { text-decoration: underline; }
+.np:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.np-eq { display: inline-flex; align-items: flex-end; gap: 1px; height: 10px; }
+.np-eq i { width: 2px; height: 3px; background: var(--acc); }
+.np-eq.on i { animation: eq .9s ease-in-out infinite; }
+.np-eq.on i:nth-child(2) { animation-delay: -.3s; background: var(--c6); }
+.np-eq.on i:nth-child(3) { animation-delay: -.6s; background: var(--c1); }
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+.deck { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: min(320px, calc(100vw - 32px)); background: var(--bg); color: var(--fg);
+  border: 1px solid var(--acc); box-shadow: 6px 6px 0 var(--c1), -3px -3px 0 var(--c6); font-size: 13px; }
+.deck[hidden] { display: none; }
+.deck-head { display: flex; gap: 8px; align-items: center; background: var(--tabbg); color: var(--tabfg); padding: 3px 4px 3px 10px; font-weight: 700; }
+.deck-head .dim { color: inherit; opacity: .7; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.deck-x { all: unset; cursor: pointer; margin-left: auto; padding: 0 8px; font-size: 16px; }
+.deck-x:focus-visible { outline: 2px solid var(--tabfg); }
+.deck-video { width: 100%; height: 200px; background: #000; }
+.deck-video iframe { display: block; border: 0; }
+.deck-body { padding: 10px 12px 12px; display: grid; gap: 4px; }
+.deck-title b { position: relative; }
+/* a little spider-verse misprint on the title while it plays */
+.deck.open .deck-title b { text-shadow: 1px 0 color-mix(in srgb, var(--c1) 55%, transparent), -1px 0 color-mix(in srgb, var(--c6) 55%, transparent); }
+.deck-ctl { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.deck-ctl button { background: transparent; color: var(--fg); border: 1px solid var(--mut); font: inherit; font-size: 12px; padding: 3px 10px; min-height: 30px; cursor: pointer; }
+.deck-ctl button:hover { border-color: var(--acc); color: var(--acc); }
+.deck-ctl .deck-bar { border: 0; padding: 0; color: var(--acc); letter-spacing: -1px; flex: 1; text-align: left; overflow: hidden; white-space: nowrap; }
+@media (max-width: 600px) { .np-t { display: none; } .deck-video { height: 180px; } }
+@media (prefers-reduced-motion: reduce) { .np-eq.on i { animation: none; height: 8px; } }

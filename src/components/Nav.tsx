@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import Player from './Player'
 import { useTheme } from './ThemeProvider'
 
 const LINKS: [string, string][] = [
@@ -43,7 +44,7 @@ export default function Nav ({ version }: { version: string }) {
           <button type="button" className="menu-btn" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(o => !o)}>{open ? 'close' : 'menu'}</button>
         </div>
       </div>
-      <div className="strip"><div className="strip-in"><span>wearing <b>● {wearing.id}</b></span><span>v{version} · debian · ubuntu · arch</span></div></div>
+      <div className="strip"><div className="strip-in"><span className="strip-l">wearing <b>● {wearing.id}</b><Player /></span><span>v{version} · debian · ubuntu · arch</span></div></div>
     </header>
   )
 }
