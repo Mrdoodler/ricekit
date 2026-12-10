@@ -254,8 +254,10 @@ details code { color: var(--fg); }
 .deck[hidden] { display: none; }
 .deck-head { display: flex; gap: 8px; align-items: center; background: var(--tabbg); color: var(--tabfg); padding: 3px 4px 3px 10px; font-weight: 700; }
 .deck-head .dim { color: inherit; opacity: .7; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
-.deck-x { all: unset; cursor: pointer; margin-left: auto; padding: 0 8px; font-size: 16px; }
-.deck-x:focus-visible { outline: 2px solid var(--tabfg); }
+.deck-hbtn { all: unset; cursor: pointer; padding: 0 8px; font-size: 15px; line-height: 22px; }
+.deck-hbtn:first-of-type { margin-left: auto; }
+.deck-hbtn.on { background: var(--tabfg); color: var(--tabbg); }
+.deck-hbtn:focus-visible { outline: 2px solid var(--tabfg); }
 .deck-video { width: 100%; height: 200px; background: #000; }
 .deck-video iframe { display: block; border: 0; }
 .deck-body { padding: 10px 12px 12px; display: grid; gap: 4px; }
@@ -271,9 +273,6 @@ details code { color: var(--fg); }
 .deck-artist span:first-child { display: inline-block; padding-right: 40px; }
 .deck.open .deck-title.live ~ .deck-artist > span { animation: marquee 14s linear infinite; }
 @keyframes marquee { 0%, 15% { transform: translateX(0); } 85%, 100% { transform: translateX(calc(-100% + 300px)); } }
-.deck-ctl .deck-ly { padding: 3px 8px; flex: none; }
-.deck-ctl > .small { flex: none; }
-.deck-ctl .deck-ly.on { background: var(--acc); color: var(--bg); border-color: var(--acc); }
 .deck-lyrics { border-top: 1px dashed var(--mut); margin-top: 8px; padding-top: 8px; text-align: center; min-height: 84px; }
 .deck-lyrics p { margin: 0; line-height: 1.5; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .deck-lyrics p.now { color: var(--acc); font-weight: 700; font-size: 14px; white-space: normal; animation: lyin .3s ease-out; }
@@ -281,9 +280,23 @@ details code { color: var(--fg); }
 .deck-src { display: block; font-size: 10px; margin-top: 4px; }
 .np-t { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; }
 .np-ly { display: inline-block; animation: lyin .3s ease-out; }
-.deck-ctl { display: flex; align-items: center; gap: 8px; margin-top: 6px; min-width: 0; }
-.deck-ctl button { background: transparent; color: var(--fg); border: 1px solid var(--mut); font: inherit; font-size: 12px; padding: 3px 10px; min-height: 30px; cursor: pointer; }
-.deck-ctl button:hover { border-color: var(--acc); color: var(--acc); }
-.deck-ctl .deck-bar { border: 0; padding: 0; color: var(--acc); letter-spacing: -1px; flex: 1; min-width: 0; text-align: left; overflow: hidden; white-space: nowrap; }
+.deck-prog { display: flex; align-items: center; gap: 8px; margin-top: 6px; min-width: 0; }
+.deck-prog > .small { flex: none; }
+.deck-nav { display: grid; grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+.deck-nav button, .deck-modes button { background: transparent; color: var(--fg); border: 1px solid var(--mut); font: inherit; font-size: 13px; min-height: 34px; cursor: pointer; padding: 0 6px; }
+.deck-nav button:hover, .deck-modes button:hover { border-color: var(--acc); color: var(--acc); }
+.deck-nav .deck-play { background: var(--acc); color: var(--bg); border-color: var(--acc); font-weight: 800; font-size: 15px; }
+.deck-nav .deck-play:hover { color: var(--bg); filter: brightness(1.15); }
+.deck-modes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.deck-modes button { min-height: 28px; font-size: 12px; }
+.deck-modes button.on { border-color: var(--acc); color: var(--acc); }
+.deck-keys { font-size: 10px; margin-top: 6px; text-align: center; }
+.deck-list { list-style: none; margin: 0; padding: 4px 0; border-top: 1px solid var(--mut); background: var(--surf); max-height: 190px; overflow-y: auto; }
+.deck-list button { all: unset; cursor: pointer; display: flex; gap: 8px; align-items: center; width: 100%; box-sizing: border-box; padding: 5px 12px; font-size: 12px; white-space: nowrap; overflow: hidden; }
+.deck-list button:hover, .deck-list button:focus-visible { background: var(--bg); }
+.deck-list button[aria-current] b { color: var(--acc); }
+.np-wrap { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.np-skip { font-size: 11px; }
+.deck-prog .deck-bar { background: transparent; font: inherit; font-size: 13px; cursor: pointer; border: 0; padding: 0; color: var(--acc); letter-spacing: -1px; flex: 1; min-width: 0; text-align: left; overflow: hidden; white-space: nowrap; }
 @media (max-width: 600px) { .deck-video { height: 180px; } }
 @media (prefers-reduced-motion: reduce) { .np-eq.on i { animation: none; height: 8px; } .deck-title.live::before, .deck-title.live::after, .deck-artist span, .deck-lyrics p.now, .np-ly { animation: none !important; } }
