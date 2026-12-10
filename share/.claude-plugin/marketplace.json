@@ -1,0 +1,5 @@
+{
+  "name": "ricekit",
+  "owner": { "name": "Mrdoodler" },
+  "plugins": [{ "name": "ricekit", "source": "./claude/plugins/ricekit", "description": "Restyle Claude Code: layouts, palettes, spinner words, a telemetry band and a live token meter" }]
+}

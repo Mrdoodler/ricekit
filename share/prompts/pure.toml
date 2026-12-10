@@ -1,0 +1,27 @@
+# name: Pure
+# description: Folder and branch in grey, then a lone arrow on its own line
+format = """
+$directory$git_branch$git_status$cmd_duration
+$character"""
+add_newline = true
+
+[directory]
+style = "blue"
+truncation_length = 4
+
+[git_branch]
+format = "[$branch]($style) "
+style = "bright-black"
+
+[git_status]
+format = "[$all_status$ahead_behind]($style) "
+style = "cyan"
+
+[cmd_duration]
+format = "[$duration]($style)"
+style = "yellow"
+
+[character]
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"

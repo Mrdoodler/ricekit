@@ -1,0 +1,31 @@
+# name: Two-line box
+# description: A box-drawing frame: details on the top rail, typing on the bottom
+format = """
+[╭─](bright-black)$username$directory$git_branch$git_status$cmd_duration
+[╰─](bright-black)$character"""
+add_newline = true
+
+[username]
+show_always = true
+style_user = "bold cyan"
+format = "[$user]($style)[ in ](bright-black)"
+
+[directory]
+style = "bold blue"
+format = "[$path]($style) "
+
+[git_branch]
+format = "[on ](bright-black)[ $branch]($style) "
+style = "bold purple"
+
+[git_status]
+format = "[$all_status$ahead_behind]($style) "
+style = "red"
+
+[cmd_duration]
+format = "[took ](bright-black)[$duration]($style)"
+style = "yellow"
+
+[character]
+success_symbol = "[λ](bold green)"
+error_symbol = "[λ](bold red)"

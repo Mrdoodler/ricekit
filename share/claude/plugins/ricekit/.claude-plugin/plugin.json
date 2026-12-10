@@ -1,0 +1,16 @@
+{
+  "name": "ricekit",
+  "version": "0.1.0",
+  "description": "Restyle Claude Code: layouts, palettes, spinner words, a telemetry band and a live token meter",
+  "author": { "name": "Mrdoodler" },
+  "homepage": "https://github.com/Mrdoodler/ricekit",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "layout":  { "type": "string", "title": "Layout", "description": "How messages, tool rows and code are drawn", "default": "hud", "options": ["hud", "chat", "zen", "cards", "plain"] },
+    "palette": { "type": "string", "title": "Palette", "description": "Colors; terminal follows your kitty theme", "default": "terminal", "options": ["terminal", "hud", "tokyo", "catppuccin", "gruvbox", "rosepine", "kanagawa", "material", "phosphor", "amber", "mono", "synthwave", "paper"] },
+    "spinner": { "type": "string", "title": "Spinner words", "description": "Words shown while Claude works", "default": "hacker", "options": ["hacker", "calm", "pirate", "kitchen", "space", "wizard", "default"] },
+    "band":    { "type": "string", "title": "Telemetry band", "description": "Timer, tool counts and last action above the prompt", "default": "on", "options": ["on", "off"] },
+    "meter":   { "type": "string", "title": "Usage meter", "description": "Live token, context, plan-limit and cost meter", "default": "band", "options": ["band", "toast", "off"] }
+  }
+}

@@ -1,0 +1,22 @@
+# name: Chips
+# description: Rounded chips, one per fact, Material style
+format = """
+$directory$git_branch$cmd_duration
+$character"""
+add_newline = true
+
+[directory]
+style = "bg:cyan fg:black"
+format = "[](cyan)[󰉋 $path]($style)[](cyan) "
+
+[git_branch]
+style = "bg:purple fg:black"
+format = "[](purple)[ $branch]($style)[](purple) "
+
+[cmd_duration]
+style = "bg:yellow fg:black"
+format = "[](yellow)[󰔛 $duration]($style)[](yellow)"
+
+[character]
+success_symbol = "[●](bold cyan)"
+error_symbol = "[●](bold red)"

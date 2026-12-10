@@ -1,0 +1,31 @@
+# name: Lean
+# description: Everything on one line, the time pushed to the right edge
+format = "$directory$git_branch$git_status$character"
+right_format = "$cmd_duration$time"
+add_newline = false
+
+[directory]
+style = "bold blue"
+truncation_length = 2
+
+[git_branch]
+format = "[$branch]($style) "
+style = "green"
+
+[git_status]
+format = "[$all_status]($style) "
+style = "yellow"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "bright-black"
+
+[time]
+disabled = false
+format = "[$time]($style)"
+style = "bright-black"
+time_format = "%H:%M"
+
+[character]
+success_symbol = "[›](bold green)"
+error_symbol = "[›](bold red)"

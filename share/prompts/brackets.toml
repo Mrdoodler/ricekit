@@ -1,0 +1,24 @@
+# name: Brackets
+# description: Every segment in [square brackets], plain text, no special glyphs
+format = "$directory$git_branch$git_status$cmd_duration$character"
+add_newline = true
+
+[directory]
+format = "[\\[$path\\]]($style)"
+style = "cyan"
+
+[git_branch]
+format = "[\\[$branch\\]]($style)"
+style = "purple"
+
+[git_status]
+format = "([\\[$all_status\\]]($style))"
+style = "red"
+
+[cmd_duration]
+format = "[\\[$duration\\]]($style)"
+style = "yellow"
+
+[character]
+success_symbol = "[ >](bold green)"
+error_symbol = "[ >](bold red)"

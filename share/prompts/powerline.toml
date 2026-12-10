@@ -1,0 +1,30 @@
+# name: Powerline
+# description: Arrow segments for folder, git and run time, then a bare arrow
+format = """
+[](blue)$directory[](fg:blue bg:green)$git_branch$git_status[](fg:green bg:purple)$cmd_duration[](purple)
+$character"""
+add_newline = true
+
+[directory]
+style = "bg:blue fg:black bold"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+style = "bg:green fg:black"
+format = "[  $branch ]($style)"
+
+[git_status]
+style = "bg:green fg:black"
+format = "[($all_status$ahead_behind )]($style)"
+
+[cmd_duration]
+style = "bg:purple fg:black"
+format = "[ 󰔛 $duration ]($style)"
+min_time = 0
+show_milliseconds = false
+
+[character]
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold red)"
