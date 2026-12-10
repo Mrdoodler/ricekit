@@ -44,7 +44,7 @@ export default function Nav ({ version }: { version: string }) {
           <button type="button" className="menu-btn" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(o => !o)}>{open ? 'close' : 'menu'}</button>
         </div>
       </div>
-      <div className="strip"><div className="strip-in"><span className="strip-l">wearing <b>● {wearing.id}</b><Player /></span><span>v{version} · debian · ubuntu · arch</span></div></div>
+      <div className="strip"><div className="strip-in"><span className="strip-l"><span className="strip-w">wearing <b>● {wearing.id}</b></span><Player /></span><span className="strip-r">v{version} · debian · ubuntu · arch</span></div></div>
     </header>
   )
 }
